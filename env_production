@@ -1,0 +1,25 @@
+CI_ENVIRONMENT = production
+
+app.baseURL = 'https://domainkamu.com/'
+app.indexPage = ''
+app.appTimezone = 'Asia/Jakarta'
+app.forceGlobalSecureRequests = true
+
+# Generate via `php spark key:generate` (atau hex2bin 32-byte acak)
+encryption.key = hex2bin:61829c7faf9380ae8a015d9d4f83b8bca5a7cba8393b3fa5ec7e517c5f91f536
+
+database.default.hostname = localhost
+database.default.database = nama_db_hosting
+database.default.username = user_db_hosting
+database.default.password = password_db_kuat
+database.default.DBDriver = MySQLi
+database.default.DBPrefix =
+database.default.port = 3306
+
+#--------------------------------------------------------------------
+# CLOUDFLARE TURNSTILE
+#--------------------------------------------------------------------
+TURNSTILE_SITE_KEY =
+TURNSTILE_SECRET_KEY =
+TURNSTILE_ENABLED = true
+TURNSTILE_HOSTNAME = bashcode.my.id

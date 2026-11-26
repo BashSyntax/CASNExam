@@ -1,0 +1,20 @@
+{
+  "name": "CASNEXAM — Simulasi CAT CPNS & PPPK",
+  "short_name": "CASNEXAM",
+  "description": "Portal Latihan Soal, Materi Belajar & Simulasi CAT CPNS/PPPK sesuai kisi-kisi resmi BKN.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f294a",
+  "theme_color": "#0f294a",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/assets/icons/casnexam-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+

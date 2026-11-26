@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Allow: /demo-tryout
+Allow: /faq
+Allow: /syarat-ketentuan
+Allow: /kebijakan-privasi
+Allow: /kebijakan-refund
+Disallow: /admin/
+Disallow: /akun
+Disallow: /langganan
+Disallow: /tryout/
+Disallow: /webhook/
+
+Sitemap: /sitemap.xml

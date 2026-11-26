@@ -1,0 +1,45 @@
+#--------------------------------------------------------------------
+# CASNEXAM Environment Configuration
+#--------------------------------------------------------------------
+
+CI_ENVIRONMENT = production #development / production
+
+#--------------------------------------------------------------------
+# APP
+#--------------------------------------------------------------------
+# app.baseURL = 'http://localhost:8080/'
+# Set 'auto' agar otomatis mengikuti IP jaringan (localhost, WiFi kantor, WiFi rumah, hotspot HP).
+# Saat upload ke hosting production, ganti dengan domain asli mis. 'https://domainkamu.com/'
+app.baseURL = 'auto'
+app.indexPage = ''
+app.appTimezone = 'Asia/Jakarta'
+
+#--------------------------------------------------------------------
+# DATABASE
+# Default: SQLite3 (langsung jalan tanpa perlu menyalakan server MySQL)
+#--------------------------------------------------------------------
+# database.default.DBDriver = SQLite3
+# database.default.database = casnexam.sqlite
+# database.default.DBPrefix =
+# database.default.foreignKeys = true
+
+#--------------------------------------------------------------------
+# OPSI MYSQL (Uncomment blok di bawah dan comment blok SQLite3 di atas
+# jika ingin menggunakan MySQL / MariaDB, lalu import database/casnexam_mysql.sql
+# atau jalankan: php spark migrate && php spark db:seed CasnExamSeeder)
+#--------------------------------------------------------------------
+database.default.hostname = 127.0.0.1
+database.default.database = casnexam
+database.default.username = root
+database.default.password = root
+database.default.DBDriver = MySQLi
+database.default.DBPrefix =
+database.default.port = 8889
+
+#--------------------------------------------------------------------
+# CLOUDFLARE TURNSTILE
+#--------------------------------------------------------------------
+TURNSTILE_SITE_KEY =
+TURNSTILE_SECRET_KEY =
+TURNSTILE_ENABLED = true
+TURNSTILE_HOSTNAME = http://localhost:8080

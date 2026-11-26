@@ -1,0 +1,463 @@
+/* =====================================================================
+   CASNEXAM — TailAdmin v2 (Tailwind CSS) Theme Skin
+   Activated when Admin selects ui_theme = 'tailadmin' in /admin/sistem.
+   Keeps 100% functional compatibility with all views, modals & CAT exam.
+   ===================================================================== */
+
+:root {
+  --ta-brand-50: #ecf3ff;
+  --ta-brand-100: #dde9ff;
+  --ta-brand-500: #465fff;
+  --ta-brand-600: #3641f5;
+  --ta-gray-25: #fcfcfd;
+  --ta-gray-50: #f9fafb;
+  --ta-gray-100: #f2f4f7;
+  --ta-gray-200: #e4e7ec;
+  --ta-gray-300: #d0d5dd;
+  --ta-gray-500: #667085;
+  --ta-gray-700: #344054;
+  --ta-gray-800: #1d2939;
+  --ta-gray-900: #101828;
+  --ta-sidebar-w: 276px;
+  --ta-sidebar-mini-w: 80px;
+}
+
+body.theme-tailadmin {
+  font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--ta-gray-50);
+  color: var(--ta-gray-800);
+  overflow-x: hidden;
+}
+
+/* TailAdmin App Shell */
+.ta-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.ta-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--ta-sidebar-w);
+  background: #ffffff;
+  border-right: 1px solid var(--ta-gray-200);
+  display: flex;
+  flex-direction: column;
+  z-index: 1040;
+  transition: width 0.22s ease, transform 0.22s ease;
+}
+
+.ta-sidebar-brand {
+  height: 70px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ta-gray-100);
+  flex-shrink: 0;
+}
+
+.ta-sidebar-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 14px 20px;
+}
+
+.ta-sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.ta-sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(102, 112, 133, 0.22);
+  border-radius: 999px;
+}
+
+.ta-nav-group-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #98a2b3;
+  padding: 10px 12px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.ta-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px;
+  margin-bottom: 3px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ta-gray-700);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.ta-nav-link i {
+  font-size: 17px;
+  width: 22px;
+  text-align: center;
+  color: var(--ta-gray-500);
+  flex-shrink: 0;
+}
+
+.ta-nav-link:hover {
+  background: var(--ta-gray-100);
+  color: var(--ta-gray-900);
+}
+
+.ta-nav-link:hover i {
+  color: var(--ta-gray-800);
+}
+
+.ta-nav-link.active {
+  background: var(--ta-brand-50);
+  color: var(--ta-brand-500);
+  font-weight: 600;
+}
+
+.ta-nav-link.active i {
+  color: var(--ta-brand-500);
+}
+
+.ta-nav-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ta-main-wrap {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--ta-sidebar-w);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: margin-left 0.22s ease;
+}
+
+.ta-main-wrap.ta-no-sidebar {
+  margin-left: 0;
+}
+
+/* Desktop Mini Collapsed Sidebar */
+body.ta-sidebar-collapsed .ta-sidebar {
+  width: var(--ta-sidebar-mini-w);
+}
+
+body.ta-sidebar-collapsed .ta-main-wrap:not(.ta-no-sidebar) {
+  margin-left: var(--ta-sidebar-mini-w);
+}
+
+body.ta-sidebar-collapsed .ta-sidebar .ta-brand-text,
+body.ta-sidebar-collapsed .ta-sidebar .ta-nav-text,
+body.ta-sidebar-collapsed .ta-sidebar .ta-nav-badge,
+body.ta-sidebar-collapsed .ta-sidebar .ta-sidebar-card,
+body.ta-sidebar-collapsed .ta-sidebar .ta-nav-group-label {
+  display: none !important;
+}
+
+body.ta-sidebar-collapsed .ta-sidebar .ta-nav-link {
+  justify-content: center;
+  padding: 10px;
+}
+
+body.ta-sidebar-collapsed .ta-sidebar-brand {
+  justify-content: center;
+  padding: 0;
+}
+
+/* Sticky TailAdmin Header */
+.ta-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  height: 70px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--ta-gray-200);
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ta-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--ta-gray-200);
+  background: #ffffff;
+  color: var(--ta-gray-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.ta-icon-btn:hover {
+  background: var(--ta-gray-100);
+  color: var(--ta-brand-500);
+  border-color: var(--ta-gray-300);
+}
+
+.ta-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 24, 40, 0.45);
+  z-index: 1035;
+  display: none;
+}
+
+.ta-backdrop.show {
+  display: block;
+}
+
+/* Responsive Mobile Drawer */
+@media (max-width: 991.98px) {
+  .ta-sidebar {
+    transform: translateX(-100%);
+    width: var(--ta-sidebar-w) !important;
+  }
+  body.ta-mobile-open .ta-sidebar {
+    transform: translateX(0);
+  }
+  .ta-main-wrap {
+    margin-left: 0 !important;
+  }
+  .ta-topbar {
+    padding: 0 14px;
+    height: 62px;
+  }
+}
+
+/* =====================================================================
+   TailAdmin Component Overrides (makes all 30+ views look native TailAdmin)
+   ===================================================================== */
+body.theme-tailadmin .container {
+  max-width: 1320px;
+}
+
+body.theme-tailadmin .card-casn,
+body.theme-tailadmin .stat-card {
+  background: #ffffff;
+  border: 1px solid var(--ta-gray-200) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04) !important;
+}
+
+body.theme-tailadmin .stat-card:hover {
+  transform: translateY(-2px);
+  border-color: #c7d7fe !important;
+  box-shadow: 0 10px 24px rgba(70, 95, 255, 0.08) !important;
+}
+
+body.theme-tailadmin .hero-casn {
+  background: #eef3ff !important;
+  color: #101828 !important;
+  border: 1px solid #dbe5ff !important;
+  border-radius: 16px !important;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04) !important;
+}
+
+body.theme-tailadmin section.hero-casn {
+  border-radius: 0 0 20px 20px !important;
+  border-top: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+}
+
+[data-bs-theme="dark"] body.theme-tailadmin .hero-casn {
+  background: #171f2e !important;
+  color: #f2f4f7 !important;
+  border-color: #263248 !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
+}
+
+body.theme-tailadmin .btn-primary {
+  background-color: var(--ta-brand-500);
+  border-color: var(--ta-brand-500);
+  border-radius: 10px;
+}
+
+body.theme-tailadmin .btn-primary:hover,
+body.theme-tailadmin .btn-primary:focus {
+  background-color: var(--ta-brand-600);
+  border-color: var(--ta-brand-600);
+}
+
+body.theme-tailadmin .btn-outline-primary {
+  color: var(--ta-brand-500);
+  border-color: #c7d7fe;
+  border-radius: 10px;
+}
+
+body.theme-tailadmin .btn-outline-primary:hover {
+  background-color: var(--ta-brand-500);
+  border-color: var(--ta-brand-500);
+  color: #ffffff;
+}
+
+body.theme-tailadmin .btn {
+  border-radius: 10px;
+}
+
+body.theme-tailadmin .btn.rounded-pill {
+  border-radius: 999px;
+}
+
+body.theme-tailadmin .form-control,
+body.theme-tailadmin .form-select {
+  border-radius: 10px;
+  border-color: var(--ta-gray-300);
+}
+
+body.theme-tailadmin .form-control:focus,
+body.theme-tailadmin .form-select:focus {
+  border-color: var(--ta-brand-500);
+  box-shadow: 0 0 0 3px rgba(70, 95, 255, 0.14);
+}
+
+body.theme-tailadmin .table > thead th {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ta-gray-500);
+  font-weight: 600;
+  background-color: var(--ta-gray-50);
+  border-bottom: 1px solid var(--ta-gray-200);
+}
+
+body.theme-tailadmin .badge-soft-primary {
+  background: var(--ta-brand-50);
+  color: var(--ta-brand-500);
+}
+
+body.theme-tailadmin .option-btn {
+  border-radius: 12px;
+  border-color: var(--ta-gray-200);
+}
+
+body.theme-tailadmin .option-btn:hover,
+body.theme-tailadmin .option-btn.selected {
+  border-color: var(--ta-brand-500);
+  background: var(--ta-brand-50);
+}
+
+body.theme-tailadmin .option-btn.selected .option-letter {
+  background: var(--ta-brand-500);
+}
+
+body.theme-tailadmin .footer-casn {
+  background: #ffffff !important;
+  color: var(--ta-gray-500) !important;
+  border-top: 1px solid var(--ta-gray-200);
+}
+
+body.theme-tailadmin .footer-casn .text-white,
+body.theme-tailadmin .footer-casn .text-white-50 {
+  color: var(--ta-gray-500) !important;
+}
+
+body.theme-tailadmin .footer-casn a:hover {
+  color: var(--ta-brand-500) !important;
+}
+
+/* =====================================================================
+   TailAdmin Dark Mode ([data-bs-theme="dark"])
+   ===================================================================== */
+[data-bs-theme="dark"] body.theme-tailadmin {
+  background-color: #101828;
+  color: #e4e7ec;
+}
+
+[data-bs-theme="dark"] body.theme-tailadmin .ta-sidebar {
+  background: #101828;
+  border-right-color: #1d2939;
+}
+
+[data-bs-theme="dark"] body.theme-tailadmin .ta-sidebar-brand {
+  border-bottom-color: #1d2939;
+}
+
+[data-bs-theme="dark"] body.theme-tailadmin .ta-nav-link {
+  color: #d0d5dd;
+}
+
+[data-bs-theme="dark"] body.theme-tailadmin .ta-nav-link i {
+  color: #98a2b3;
+}
+
+[data-bs-theme="dark"] body.theme-tailadmin .ta-nav-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+[data-bs-theme="dark"] body.theme-tailadmin .ta-nav-link.active {
+  background: rgba(70, 95, 255, 0.16);
+  color: #7592ff;
+}
+
+[data-bs-theme="dark"] body.theme-tailadmin .ta-nav-link.active i {
+  color: #7592ff;
+}
+
+[data-bs-theme="dark"] body.theme-tailadmin .ta-topbar {
+  background: rgba(16, 24, 40, 0.92);
+  border-bottom-color: #1d2939;
+}
+
+[data-bs-theme="dark"] body.theme-tailadmin .ta-icon-btn {
+  background: #171f2e;
+  border-color: #1d2939;
+  color: #d0d5dd;
+}
+
+[data-bs-theme="dark"] body.theme-tailadmin .ta-icon-btn:hover {
+  background: #1d2939;
+  color: #7592ff;
+}
+
+[data-bs-theme="dark"] body.theme-tailadmin .card-casn,
+[data-bs-theme="dark"] body.theme-tailadmin .stat-card {
+  background: #171f2e !important;
+  border-color: #1d2939 !important;
+}
+
+[data-bs-theme="dark"] body.theme-tailadmin .table > thead th {
+  background-color: #1d2939;
+  color: #98a2b3;
+  border-bottom-color: #2c3a52;
+}
+
+[data-bs-theme="dark"] body.theme-tailadmin .footer-casn {
+  background: #101828 !important;
+  border-top-color: #1d2939;
+  color: #98a2b3 !important;
+}
+
+[data-bs-theme="dark"] body.theme-tailadmin .footer-casn .text-white,
+[data-bs-theme="dark"] body.theme-tailadmin .footer-casn .text-white-50 {
+  color: #98a2b3 !important;
+}
+
+[data-bs-theme="dark"] body.theme-tailadmin .option-btn {
+  background: #171f2e;
+  border-color: #2c3a52;
+}
+
+[data-bs-theme="dark"] body.theme-tailadmin .option-btn.selected {
+  background: rgba(70, 95, 255, 0.2);
+  border-color: #7592ff;
+}
+
